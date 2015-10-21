@@ -44,7 +44,23 @@ DBS language is going to be extremely simple focused on what you want to achieve
 
 3. Meta language over script language - for many years I was straggling with build system scripting languages that are limited with bad development ecosystem. Everything you might need to add that is not in the mainstream of the build system is ridiculously hard. This was making me believe if there is some day a build system that uses a real scripting language it is going to be a real hit. Then I saw scons. I was unable to believe what unmaintainable, overcomplicated, dysfunctional result you could generate from scripting build system (note I do not talk about scons itself, but about one instance, based on scons). You might say it is not the knife fault that is used to kill a person instead of cutting bread. Partially true, but I think the instruments could add a level of safety to limit the possibilities of misuse.     
 
-  
+## Features
+
+### Supported programing languages
+
+Dbs supports all the humanly known and unknown languages - considering the expectations it creates to the compilers, code generators, test executors and any other tools that might be involved in the development process. I will start with cpp because it seems as the most challenging for a build system programing language. 
+
+### Distribution
+
+Nowadays almost anything that does not assume a need that exceeds one machine is outdated before it is born. Dbs provides distributed service where though the developers will benefit from the infrastructure equally as any other build engineering need.
+
+### IDE integration
+
+Dbs provides what is necessary to translate its targets in IDE projects where developers is able to enjoy code completion and other nowadays goodies provided from the IDEs - without necessarily targeting completely functional projects.
+
+### Componentization
+
+Dbs is designed to support multi-component projects that will be easy to develop together or separate. Dbs supports tracking dependencies between different components. It supports top-to-bottom and bottom-to-top dependency track to assure the best performance.
 
 
 
