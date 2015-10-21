@@ -8,31 +8,35 @@ I am going to put some random thoughts here that I will systemize with the proje
 
 ## Build system language
 
-DBS language is going to be extremely simple focused on what you want to achieve.
+DBS language is going to be extremely simple focused on what you want to achieve. For example:
 
-library Foo {
-   cpp_code {
-      file1.cpp
-   }
-   cpp_header {
-      file1.h
-   }
-}
+    library Foo {
+        cpp_code {
+            file1.cpp
+        }
+        cpp_header {
+            file1.h
+        }
+    }
 
-gtest Foo {
-  library {
-     Foo
-  }
-}
+    gtest Foo {
+        cpp_code {
+            main-gtest.cpp
+            file1-gtest.cpp
+        }
+        library {
+            Foo
+        }
+    }
 
-program Foo {
-  cpp_code {
-     main.cpp
-  }
-  library {
-     Foo
-  }
-}
+    program Foo {
+        cpp_code {
+            main.cpp
+        }
+        library {
+            Foo
+        }
+    }
 
 1. How a goal is achieved is implementation detail for the build system. Dbs has very ambitious goals. It is illusion that they could be met right from the first try. Having the ability to change algorithms without affecting existing installations is going to be a big factor.
 
