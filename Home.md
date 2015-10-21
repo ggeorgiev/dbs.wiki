@@ -10,7 +10,7 @@ I am going to put some random thoughts here that I will systemize with the proje
 
 DBS language is going to be extremely simple focused on what you want to achieve. For example:
 
-    library Foo {
+    cpp_library Foo {
         cpp_code {
             file1.cpp
         }
@@ -24,16 +24,16 @@ DBS language is going to be extremely simple focused on what you want to achieve
             main-gtest.cpp
             file1-gtest.cpp
         }
-        library {
+        cpp_library {
             Foo
         }
     }
 
-    program Foo {
+    cpp_program Foo {
         cpp_code {
             main.cpp
         }
-        library {
+        cpp_library {
             Foo
         }
     }
