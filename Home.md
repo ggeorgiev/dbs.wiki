@@ -70,9 +70,9 @@ Dbs is designed to support multi-component projects that will be easy to develop
 
 For dbs priorities are not based on dependencies. Every objective might be added with a different priority. Because of the client/server architecture of dbs having commands from multiple terminals will not step on each other fighting for resource, but they will be prioritized accordingly. For example
 
-terminal 1: dbs test component1 
-terminal 2: dbs build component2
-terminal 3: dbs --top build test component3
+    terminal 1: dbs test component1 
+    terminal 2: dbs build component2
+    terminal 3: dbs --top build test component3
 
 will start testing component1, when the second command is received building component2 will be added to the queue. When the terminal 3 is executed building component3 will be added to the top of the queue and immediately under testing of component3. Note that current objectives do not need to finish before that, but they will be slowly or faster depending on the current active task will free the resource to the tasks with priority.
 
