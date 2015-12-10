@@ -2,7 +2,7 @@
 ## Programing language.
 For me there is only one language that could address the challenges of CPU, memory IO and networking utilization with providing close integration with needed system API - cxx.
 
-You can argue that c is better choice over c++, and I kind of agree - i do find some of the c++11 extensions to be critical improvements.
+You can argue that c is better choice over c++, and I kind of agree - i do find some of the c++11 extensions to be critical c++ improvements, that made me choose c++.
 
 ## Extensibility
 Is not going to provide meta extendable language that could be used for adding build system tools, object etc constructive elements that will require constant parse and interpretation. Instead every new component will be implemented as integrated part of the c++ project where it will be compiled and optimized for best performance from one of the most efficient compilers clang. C++ is a powerful language that should be enough to cover any need.
