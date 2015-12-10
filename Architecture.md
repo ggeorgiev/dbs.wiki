@@ -18,7 +18,7 @@ The servers are optional element that will allow for distributed or simply remot
 ## Data model
 DBS have two document object models. One mutable and one immutable. The mutable data model represents the objectives. As the objectives files are changed the mutable model will be dynamically synched updated to the new state invalidating existing objectives. The immutable part of the models is the one used for defining tasks.
 
-## Thread model -- pool tasks
+## Thread model - pool, tasks
 
 The dbs thread pool is designed to execute tasks with dynamic priorities. It expects that none of the tasks has locking (which is possible based on immutable data model that is used for them). Every task that is time consuming needs to call the thread pool periodically at convenient check points. At checkpoints the thread might execute task with higher priority from the current task.
 
