@@ -7,10 +7,21 @@ You can argue that c is better choice over c++, and I kind of agree - i do find 
 ## Extensibility
 Is not going to provide meta extendable language that could be used for adding build system tools, object etc constructive elements that will require constant parse and interpretation. Instead every new component will be implemented as integrated part of the c++ project where it will be compiled and optimized for best performance from one of the most efficient compilers clang. C++ is a powerful language that should be enough to cover any need.
 
-## Client/Server
-Unlike most of the build systems - (with exception of scons interactive) dbs is a client server project. Of course the server could live in the same machine as the client and have direct access to the source files, but it also could be remote where the changed files are send from the client for build in distributed system.
+## Client/Server/Servers
+Dbs is designed as 3 main elements. 
+The client is responsible to communicate with the user - it is cli, but at some point dbs might have more. The client communicates with the server commands for execution and obtains and structure feedback for the user.
 
-The main point on the server part is persistency. DBS is able to observe the development as it goes doing most of the change detection, dependency tracking and other preparation task even before they are requested. It will also execute secondary to the main target tasks uploading to the cache, consistency tests for the tools, as clang-tidy, clang-formating, iwyu checks, statistic and analytics work, and call phone.
+The server loads and maintenance the build objectives. Note that dbs is designed to handle any change in the build objective metadata as part of the incremental builds not only change in the code. Changes in the objective will invalidate task, clear artifacts and every other necessary work for repeatable incremental result. The DBS server observes the development as it goes doing most of the change detection, dependency tracking and other preparation tasks even before they are requested. It will also execute secondary to the main target tasks maintaining the local and the remote cache, consistency tests for the tools, as clang-tidy, clang-formating, iwyu checks, statistic and analytics work, and call phone.
+
+The servers are optional element that will allow for distributed or simply remote builds.
 
 ## Data model
-DBS have two document object models. One mutable and one immutable. The mutable data model 
+DBS have two document object models. One mutable and one immutable. The mutable data model represents the objectives. As the objectives files are changed the mutable model will be dynamically synched updated to the new state invalidating existing objectives. The immutable part of the models is the one used for defining tasks.
+
+## Thread model -- pool tasks
+
+The dbs thread pool is designed to execute tasks with dynamic priorities. It expects that none of the tasks has locking (which is possible based on immutable data model that is used for them). Every task that is time consuming needs to call the thread pool periodically at convenient check points. At checkpoints the thread might execute task with higher priority from the current task.
+
+When task creates subtasks it makes sure that every subtask has higher priority and join one or more task is active until all task with higher priority are resolved. This way the thread pool will never have dead locks from starvation even if the number of threads is fixed.
+
+
