@@ -6,6 +6,10 @@ I am going to put some random thoughts here that I will systemize with the proje
 
 1. Why development build systems - as software developer with more than 2 decades of experience it always stuns me how easy it is for build engineers to put the developers needs on a second plan and focus on the release and other needs. Build systems even today 2015 that do not have IDE integration, reliable incremental builds, fast and efficient dependency checking are not only common but dominant in the industry. With this project even from the name I would like development to be clear priority.
 
+## Building process
+
+Dbs does not recognize, favor or follow particular building model or process. For target objects and task to achieve them. Is your process includes several code generation steps until it gets to a c++ or java code or it a simple list of files dbs threats the objectives the same.
+
 ## Build system language
 
 DBS language is going to be extremely simple focused on what you want to achieve. For example:
@@ -60,9 +64,20 @@ Dbs provides what is necessary to translate its targets in IDE projects where de
 
 ### Componentization
 
-Dbs is designed to support multi-component projects that will be easy to develop together or separate. Dbs supports tracking dependencies between different components. It supports top-to-bottom and bottom-to-top dependency track to assure the best performance.
+Dbs is designed to support multi-component projects that will be easy to develop together or separate. Dbs supports tracking dependencies between different components. It supports top-to-bottom and bottom-to-top dependency track to assure the best performance. But most importantly it is designed to handle humongous flat projects.
 
+### Build priorities 
 
+For dbs priorities are not based on dependencies. Every objective might be added with a different priority. Because of the client/server architecture of dbs having commands from multiple terminals will not step on each other fighting for resource, but they will be prioritized accordingly. For example
 
+terminal 1: dbs test component1 
+terminal 2: dbs build component2
+terminal 3: dbs --top build test component3
+
+will start testing component1, when the second command is received building component2 will be added to the queue. When the terminal 3 is executed building component3 will be added to the top of the queue and immediately under testing of component3. Note that current objectives do not need to finish before that, but they will be slowly or faster depending on the current active task will free the resource to the tasks with priority.
+
+### Incremental builds
+
+Dbs does not build incrementally it builds continuously. The client/server/servers architecture allows for unsolicited observation of the development process, that might continuously trigger background building tasks.
 
  
