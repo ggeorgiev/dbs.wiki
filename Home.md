@@ -8,7 +8,9 @@ I am going to put some random thoughts here that I will systemize with the proje
 
 ## Building process
 
-Dbs does not recognize, favor or follow particular building model or process. For target objects and task to achieve them. Is your process includes several code generation steps until it gets to a c++ or java code or it a simple list of files dbs threats the objectives the same.
+Dbs does not recognize, favor or follow particular building model or process. In dbs there are two types of object - objectives and sources. Objectives could be different types - from simple one like executable or library file, through executing unit, integration or automation tests to static and dynamic code analysis, performance tests and benchmarking and even code improvements - like clang-moderniser, iwyu and similar. The sources also vary from simple files like a cpp or header file - to independent 3rd party components.
+
+Note that the type of an object does not determine if something is source or objective. For example if you have a project where you would like to produce a set of cpp and header files from thrift or protobuf definitions - they are objectives. It is important also that when building an executable based on the cpp files that are produced from some type of idl files they are not source files for it. Sources is only what you do not obtain during the building process. Even if you submit auto-generated files to the scm this still does not define them as sources.
 
 ## Build system language
 
