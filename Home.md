@@ -10,11 +10,15 @@ I am going to put some random thoughts here that I will systemize with the proje
 
 Dbs does not recognize, favor or follow particular building model or process. In dbs there are two types of object - objectives and sources. Objectives could be different types - from simple one like executable or library file, through executing unit, integration or automation tests to static and dynamic code analysis, performance tests and benchmarking and even code improvements - like clang-moderniser, iwyu and similar. The sources also vary from simple files like a cpp or header file - to independent 3rd party components.
 
-Note that the type of an object does not determine if something is source or objective. For example if you have a project where you would like to produce a set of cpp and header files from thrift or protobuf definitions - they are objectives. It is important also that when building an executable based on the cpp files that are produced from some type of idl files they are not source files for it. Sources is only what you do not obtain during the building process. Even if you submit auto-generated files to the scm this still does not define them as sources.
+Note that the type of an object does not determine if something is source or objective. For example if you have a project where you would like to produce a set of cpp and header files from thrift or protobuf definitions - they are objectives. It is important also that when building an executable based on the cpp files that are produced from some type of idl files they are not source files for it. Sources are only what you do not obtain during the building process. Even if you submit auto-generated files to the scm this still does not define them as sources.
 
 ## Build system language
 
-DBS language is going to be extremely simple focused on what you want to achieve. For example:
+Most of the build systems use procedural languages to define the build process. This seems reasonable to achieve the goal that most of them have with it - to build the dependency tree, then satisfy it. This is completely reasonable for a build process that works on sessions - you modify, you build, you explore and repeat. One big aspect of the dbs goals is to eliminate the need of re-evaluating the whole dependency tree and to literally correct it based on the changes that are observer with systems like watchman for example.
+
+To be able to do that the main source of changes to it is not the cpp or idl files, but changes to the build scripts itself. To avoid the need to reloading and rebuild the whole build object module with every change in any of the build scripts dbs is using object definition language.
+
+For example:
 
     cpp_library Foo {
         cpp_code {
@@ -44,11 +48,9 @@ DBS language is going to be extremely simple focused on what you want to achieve
         }
     }
 
-1. How a goal is achieved is implementation detail for the build system. Dbs has very ambitious goals. It is illusion that they could be met right from the first try. Having the ability to change algorithms without affecting existing installations is going to be a big factor.
+How a objective is achieved is implementation detail for the build system. 
 
-2. When focused on what is the final goal without creating intermittent meta dependencies to achieve the same goal could be used more than one algorithms. Different algorithms might demonstrate different performance in different environment. This will allow dbs to have more than one algorithm to achieve the same goal and pick the most performant one.
-
-3. Meta language over script language - for many years I was straggling with build system scripting languages that are limited with bad development ecosystem. Everything you might need to add that is not in the mainstream of the build system is ridiculously hard. This was making me believe if there is some day a build system that uses a real scripting language it is going to be a real hit. Then I saw scons. I was unable to believe what unmaintainable, overcomplicated, dysfunctional result you could generate from scripting build system (note I do not talk about scons itself, but about one instance, based on scons). You might say it is not the knife fault that is used to kill a person instead of cutting bread. Partially true, but I think the instruments could add a level of safety to limit the possibilities of misuse.     
+There might be more than one algorithm to achieve the same objective. When this is not represented in the dbs model - it will be easy to switch between them and pick the most performant.
 
 ## Features
 
@@ -82,4 +84,17 @@ will start testing component1, when the second command is received building comp
 
 Dbs does not build incrementally it builds continuously. The client/server/servers architecture allows for unsolicited observation of the development process, that might continuously trigger background building tasks.
 
+### Before and after the line objectives
+
+When using dbs you can have objectives that you would like to wait and observe on the terminal and objectives that you would like to be executed on background where the feedback could be provided with other channels.
+
+    terminal: dbs build component1 test component1 ! clang-tidy component1
+
+This command will result in building and testing component1 with priority then the command will exit. The dbs will continue with running clang-tidy on background.
+
+Note: background commands will utilize only idle system resources.
+
+    terminal: dbs clang-tidy component1 
+
+When at some point this command is executed it will benefit from already evaluated subtasks and if all of them are ready already it will be instantaneous. Note that the cached results from a command is not limited to the output file(s). The stderr is preserved to be instantaneously shown for tasks that have no changes in the sources - instead reevaluating them to simple achieve the same result. In same cases even the stdout could be preserved say when the compiler returns a warning and it is not set to treat it as error.
  
