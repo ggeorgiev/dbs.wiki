@@ -4,6 +4,9 @@ For me there is only one language that could address the challenges of CPU, memo
 
 You can argue that c is better choice over c++, and I kind of agree - i do find some of the c++11 extensions to be critical c++ improvements, that made me choose c++.
 
+## Dependencies
+A build system should be as simple as possible project with no to zero dependencies where everything should be written from scratch. ... Who said so?!? Why it seems that people really believe that there is some value in this. No. Build system is an extremely complex project that you should find any help you can get. Of course, having the pendulum in any of the ends is bad - but in dbs we are not afraid to use other open source projects.
+
 ## Extensibility
 Is not going to provide meta extendable language that could be used for adding build system tools, object etc constructive elements that will require constant parse and interpretation. Instead every new component will be implemented as integrated part of the c++ project where it will be compiled and optimized for best performance from one of the most efficient compilers clang. C++ is a powerful language that should be enough to cover any need.
 
