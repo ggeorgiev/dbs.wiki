@@ -8,17 +8,17 @@ Dbs eliminates this need with requiring the header files to be listed and marked
 
 With this control in place a layout:
 
-src -> foo -> include -> foo -> bar.h
-           -> bar.cpp
-           -> baz.h
-           -> baz.cpp
+    src -> foo -> include -> foo -> bar.h
+               -> bar.cpp
+               -> baz.h
+               -> baz.cpp
 
 Could be structured:
 
-src -> foo -> bar.h
-           -> bar.cpp
-           -> baz.h
-           -> baz.cpp
+    src -> foo -> bar.h
+               -> bar.cpp
+               -> baz.h
+               -> baz.cpp
 
 Keeping the header and cxx files in the same directory, which is big performance boost.
 
