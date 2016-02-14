@@ -12,6 +12,22 @@ Dbs does not recognize, favor or follow particular building model or process. In
 
 Note that the type of an object does not determine if something is source or objective. For example if you have a project where you would like to produce a set of cpp and header files from thrift or protobuf definitions - they are objectives. It is important also that when building an executable based on the cpp files that are produced from some type of idl files they are not source files for it. Sources are only what you do not obtain during the building process. Even if you submit auto-generated files to the scm this still does not define them as sources.
 
+## Cache
+
+Because of the unique strategy of building the targets from top to bottom the cache mechanism of dbs is very efficient, because it does not require obtaining any intermittent targets to obtain the final objective. To illustrate this let's compare the behavior of bottom to top cache for one cxx_program as executable. Satisfying such objective will require obtaining all obj files for the cxx files, then obtaining all static libraries, and then obtaining based on them the executable. Building or even obtaining all such files will require time. When top to bottom strategy is used all we need to evaluate is that no one of the sources of the executable is changed. Note the obj files and static libraries are no source for the executable - only the cpp and header files are sources - and we have all of them obtained with syncing the project. With this in place if the executable for these set of cpp and header files is already cached we can simply obtain it directly.
+
+Now what happens if it is not cached. The process moves down to produce all the static libraries involved in the executable. Where again the check is based only on the cpp and header files - even on this phase we do not need to go through building or obtaining all the obj files. If some of the libraries is not in the cache we go down only for it. It is easy to observe that if we have big branches of code that we do not touch we are going to obtain directly the top level artifacts from them - which saves all kind of resources and time.
+
+Another important aspect of this approach to notice is the lowered expectations of the compiler tools. We are not going to ignore a cache simply because the tools we use produces slightly different binaries. All we care that the tools produce semantically the same results. It could involve timestamps, different order of objects or randomly generated uuids. Because we basing the cache on the source files - if the produced at some point artifacts are semantically the same as what we would've acchive running the tools again (and this is basic expectation for every tool) we are good to go.
+
+
+
+
+
+
+
+
+
 ## Build system language
 
 Most of the build systems use procedural languages to define the build process. This seems reasonable to achieve the goal that most of them have with it - to build the dependency tree, then satisfy it. This is completely reasonable for a build process that works on sessions - you modify, you build, you explore and repeat. One big aspect of the dbs goals is to eliminate the need of re-evaluating the whole dependency tree and to literally correct it based on the changes that are observer with systems like watchman for example.
